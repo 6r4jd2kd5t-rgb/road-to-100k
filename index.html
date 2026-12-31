@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Road Map to $100k — กระปุกออมสินใส</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt (Thai) & Nunito (Rounded Numbers/English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Nunito', 'sans-serif'],
+            num: ['Nunito', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDFBF7',
+            warm: '#F6F1E9',
+            mint: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            honey: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            coral: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              400: '#FB7185',
+              500: '#F43F5E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base cozy pastel-glass styling */
+    body {
+      background-color: #FDFBF7;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(167, 243, 208, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(253, 230, 138, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(254, 205, 211, 0.25) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #2D3142;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Frosted glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(120, 110, 95, 0.09), 0 2px 6px rgba(120, 110, 95, 0.04);
+    }
+
+    /* Liquid wave animations inside the SVG jar */
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-160px); }
+    }
+    @keyframes waveSlideSlow {
+      0% { transform: translateX(-160px); }
+      100% { transform: translateX(0); }
+    }
+    .wave-front {
+      animation: waveSlide 4.5s linear infinite;
+    }
+    .wave-back {
+      animation: waveSlideSlow 6.5s linear infinite;
+    }
+
+    /* Smooth liquid rise/fall */
+    #liquid-group {
+      transition: transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    /* Floating sparkles & bubbles */
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(-48px) scale(1.1); opacity: 0; }
+    }
+    .bubble-1 { animation: floatUp 3.6s ease-in-out infinite; }
+    .bubble-2 { animation: floatUp 4.4s ease-in-out 1.2s infinite; }
+    .bubble-3 { animation: floatUp 3.9s ease-in-out 2.3s infinite; }
+
+    /* Coin drop animation */
+    @keyframes coinDrop {
+      0% { transform: translateY(-70px) scale(0.7) rotate(0deg); opacity: 0; }
+      18% { opacity: 1; }
+      75% { transform: translateY(85px) scale(1) rotate(360deg); opacity: 1; }
+      100% { transform: translateY(115px) scale(0.5) rotate(480deg); opacity: 0; }
+    }
+    .coin-dropping {
+      animation: coinDrop 0.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    /* Expense bubble pop animation */
+    @keyframes expensePop {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-75px) scale(1.3); opacity: 0; }
+    }
+    .expense-popping {
+      animation: expensePop 0.75s ease-out forwards;
+    }
+
+    /* Gentle jar bounce when updated */
+    @keyframes jarBounce {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.03, 0.97); }
+      65% { transform: scale(0.98, 1.02); }
+    }
+    .jar-bounce {
+      animation: jarBounce 0.5s ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-honey-200 selection:text-amber-900">
+
+  <!-- Confetti Overlay for Milestone Unlocks -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+
+    <!-- ==================== HEADER BAR ==================== -->
+    <header class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-honey-300 to-mint-400 flex items-center justify-center shadow-md text-2xl shrink-0">
+          🫙
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-800">
+              Road Map to <span class="font-num font-black text-amber-500">$100k</span>
+            </h1>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-mint-100 text-mint-600">
+              กระปุกออมสินใส
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            สะสมทีละก้าว สู่เป้าหมาย $100,000 USD
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Exchange Rate Badge + Sound Toggle -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Exchange Rate Pill -->
+        <div class="flex items-center gap-2 bg-white/90 border border-amber-200/80 rounded-2xl px-3 py-2 shadow-sm">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span id="rate-dot" class="w-2 h-2 rounded-full bg-mint-500"></span>
+              <span class="text-xs font-num font-extrabold text-slate-700" id="rate-display">
+                1 USD = 34.50 THB
+              </span>
+            </div>
+            <span class="text-[10px] text-slate-400 leading-tight" id="rate-meta">
+              กำลังอัปเดตเรต...
+            </span>
+          </div>
+          <button
+            id="btn-refresh-rate"
+            type="button"
+            title="รีเฟรชอัตราแลกเปลี่ยน"
+            class="p-1.5 rounded-xl hover:bg-amber-50 text-slate-500 hover:text-amber-600 transition active:scale-95"
+          >
+            <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+          <button
+            id="btn-custom-rate"
+            type="button"
+            title="ตั้งค่าเรตเอง"
+            class="p-1.5 rounded-xl hover:bg-amber-50 text-slate-500 hover:text-amber-600 transition active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sound Toggle Button -->
+        <button
+          id="btn-sound"
+          type="button"
+          title="เปิด/ปิดเสียงเหรียญ"
+          class="p-2.5 rounded-2xl bg-white/90 border border-slate-200/80 text-slate-600 hover:bg-slate-50 shadow-sm transition active:scale-95"
+        >
+          <span id="sound-icon" class="text-base leading-none">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HERO: JAR + STATS + ENTRY ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Translucent Jar & Progress -->
+      <section class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+
+        <!-- FX Mode Toggle (Solves FX Noise Problem) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5 text-xs text-slate-500">
+            <span>โหมดคำนวณค่าเงิน:</span>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 self-start sm:self-auto">
+            <button
+              id="mode-live"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all"
+            >
+              เรตวันนี้ (Live)
+            </button>
+            <button
+              id="mode-locked"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all"
+            >
+              เรตวันที่บันทึก (Locked)
+            </button>
+          </div>
+        </div>
+
+        <!-- Centerpiece: Jar SVG + Main Numbers -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+
+          <!-- Translucent Glass Jar SVG -->
+          <div class="sm:col-span-5 flex flex-col items-center justify-center relative">
+            <div id="jar-wrapper" class="relative w-52 h-64 sm:w-56 sm:h-68 select-none">
+              <!-- Animated Coin Drop Overlay -->
+              <div id="coin-fx-layer" class="absolute inset-0 pointer-events-none flex justify-center z-20"></div>
+
+              <!-- Custom Crisp SVG Translucent Glass Jar -->
+              <svg viewBox="0 0 240 280" class="w-full h-full drop-shadow-md overflow-visible" aria-label="กระปุกออมสินใส">
+                <defs>
+                  <!-- Clip path for the inside of the glass jar -->
+                  <clipPath id="jar-inner-clip">
+                    <path d="M 52 72 Q 44 74 44 86 L 44 228 Q 44 252 68 252 L 152 252 Q 176 252 176 228 L 176 86 Q 176 74 168 72 Z" />
+                  </clipPath>
+
+                  <!-- Translucent golden-mint liquid gradient -->
+                  <linearGradient id="liquid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.88" />
+                    <stop offset="45%" stop-color="#34D399" stop-opacity="0.84" />
+                    <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.90" />
+                  </linearGradient>
+
+                  <!-- Back wave gradient -->
+                  <linearGradient id="liquid-grad-back" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.65" />
+                  </linearGradient>
+
+                  <!-- Glass body gradient -->
+                  <linearGradient id="glass-body" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68" />
+                    <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.22" />
+                    <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.58" />
+                  </linearGradient>
+
+                  <!-- Lid wood/pastel gradient -->
+                  <linearGradient id="lid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE68A" />
+                    <stop offset="100%" stop-color="#F59E0B" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Shadow under jar -->
+                <ellipse cx="110" cy="264" rx="68" ry="9" fill="#CBD5E1" opacity="0.4" />
+
+                <!-- Jar Back Glass -->
+                <path
+                  d="M 52 68 Q 40 72 40 86 L 40 228 Q 40 256 68 256 L 152 256 Q 180 256 180 228 L 180 86 Q 180 72 168 68 Z"
+                  fill="rgba(241, 245, 249, 0.45)"
+                />
+
+                <!-- LIQUID INSIDE JAR (Clipped) -->
+                <g clip-path="url(#jar-inner-clip)">
+                  <!-- Translate Y from 252 (0%) up to 74 (100%) -->
+                  <g id="liquid-group" transform="translate(0, 252)">
+                    <!-- Back Wave -->
+                    <path
+                      class="wave-back"
+                      d="M 0 0 Q 40 -10 80 0 T 160 0 T 240 0 T 320 0 T 400 0 L 400 220 L 0 220 Z"
+                      fill="url(#liquid-grad-back)"
+                    />
+                    <!-- Front Wave -->
+                    <path
+                      class="wave-front"
+                      d="M 0 3 Q 40 12 80 3 T 160 3 T 240 3 T 320 3 T 400 3 L 400 220 L 0 220 Z"
+                      fill="url(#liquid-grad)"
+                    />
+                    <!-- Floating Sparkles / Bubbles inside liquid -->
+                    <circle class="bubble-1" cx="72" cy="48" r="4.5" fill="#FFFFFF" opacity="0.7" />
+                    <circle class="bubble-2" cx="115" cy="65" r="3.5" fill="#FEF3C7" opacity="0.8" />
+                    <circle class="bubble-3" cx="145" cy="42" r="5" fill="#FFFFFF" opacity="0.65" />
+                    <!-- Cute tiny floating coin inside liquid -->
+                    <g class="bubble-2" opacity="0.85">
+                      <circle cx="95" cy="36" r="8" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.5" />
+                      <text x="95" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#92400E">$</text>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Glass Front Overlay & Specular Highlights -->
+                <path
+                  d="M 52 68 Q 40 72 40 86 L 40 228 Q 40 256 68 256 L 152 256 Q 180 256 180 228 L 180 86 Q 180 72 168 68 Z"
+                  fill="url(#glass-body)"
+                  stroke="#FFFFFF"
+                  stroke-width="3"
+                />
+                <!-- Outer soft rim stroke -->
+                <path
+                  d="M 52 68 Q 40 72 40 86 L 40 228 Q 40 256 68 256 L 152 256 Q 180 256 180 228 L 180 86 Q 180 72 168 68 Z"
+                  fill="none"
+                  stroke="#CBD5E1"
+                  stroke-width="1.2"
+                  opacity="0.7"
+                />
+
+                <!-- Left Glass Specular Highlight -->
+                <path d="M 54 92 L 54 222" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+                <path d="M 54 233 L 54 238" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+
+                <!-- Right Subtle Reflection -->
+                <path d="M 167 104 L 167 185" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+
+                <!-- Cute Minimal Kawaii Face on Glass -->
+                <g opacity="0.78">
+                  <circle cx="94" cy="146" r="3.2" fill="#334155" />
+                  <circle cx="126" cy="146" r="3.2" fill="#334155" />
+                  <!-- Rosy cheeks -->
+                  <ellipse cx="86" cy="152" rx="4.5" ry="2.5" fill="#FB7185" opacity="0.45" />
+                  <ellipse cx="134" cy="152" rx="4.5" ry="2.5" fill="#FB7185" opacity="0.45" />
+                  <!-- Smile -->
+                  <path d="M 105 150 Q 110 156 115 150" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- Jar Neck & Cute Lid -->
+                <rect x="64" y="54" width="92" height="16" rx="6" fill="rgba(255,255,255,0.8)" stroke="#CBD5E1" stroke-width="1.5" />
+                <rect x="56" y="34" width="108" height="24" rx="10" fill="url(#lid-grad)" stroke="#F59E0B" stroke-width="1.5" />
+                <!-- Coin slot on top of lid -->
+                <rect x="92" y="42" width="36" height="5" rx="2.5" fill="#92400E" opacity="0.75" />
+                <!-- Lid shine -->
+                <path d="M 66 40 L 82 40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+
+                <!-- Milestone Scale Markers along Right Side -->
+                <g font-family="Nunito, sans-serif" font-size="10" font-weight="700" fill="#64748B">
+                  <!-- $100k = y 78 -->
+                  <line x1="184" y1="78" x2="193" y2="78" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="197" y="81">$100k</text>
+                  <!-- $75k = y 121 -->
+                  <line x1="184" y1="121" x2="191" y2="121" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="197" y="124">$75k</text>
+                  <!-- $50k = y 165 -->
+                  <line x1="184" y1="165" x2="193" y2="165" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="197" y="168">$50k</text>
+                  <!-- $25k = y 208 -->
+                  <line x1="184" y1="208" x2="191" y2="208" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="197" y="211">$25k</text>
+                  <!-- $10k = y 234 -->
+                  <line x1="184" y1="234" x2="191" y2="234" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="197" y="237">$10k</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right of Jar: Total Balance & Progress -->
+          <div class="sm:col-span-7 space-y-4">
+            <div>
+              <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">ยอดสะสมในกระปุกตอนนี้</p>
+              <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+                <span id="total-usd" class="font-num text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">
+                  $0.00
+                </span>
+                <span id="progress-pct-badge" class="font-num text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">
+                  0.00%
+                </span>
+              </div>
+              <p id="total-thb" class="font-num text-lg sm:text-xl font-bold text-mint-600 mt-0.5">
+                ≈ ฿0.00
+              </p>
+            </div>
+
+            <!-- Overall Progress Bar to $100k -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs text-slate-500">
+                <span>เป้าหมายรวม $100,000</span>
+                <span id="remaining-usd" class="font-num font-bold text-slate-600">เหลืออีก $100,000</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5">
+                <div
+                  id="overall-bar"
+                  class="h-full rounded-full bg-gradient-to-r from-mint-400 via-teal-400 to-honey-400 transition-all duration-700"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <!-- NEXT MILESTONE MINI-GAME BAR (Solves the Scale Problem!) -->
+            <div class="rounded-2xl bg-gradient-to-br from-amber-50/90 to-mint-50/80 border border-amber-200/60 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="next-ms-icon" class="text-lg">🌱</span>
+                  <div>
+                    <p class="text-[11px] font-medium text-amber-700/80">ด่านถัดไป (Next Milestone)</p>
+                    <p id="next-ms-title" class="text-sm font-bold text-slate-800">ก้าวแรก ($100)</p>
+                  </div>
+                </div>
+                <span id="next-ms-pct" class="font-num text-sm font-black text-amber-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden shadow-inner">
+                <div
+                  id="next-ms-bar"
+                  class="h-full rounded-full bg-gradient-to-r from-honey-400 to-amber-500 transition-all duration-700"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <p id="next-ms-sub" class="text-[11px] text-slate-500 flex justify-between">
+                <span>เก็บเพิ่มอีก $100 เพื่อปลดล็อกด่านนี้</span>
+                <span id="next-ms-thb" class="font-num font-semibold text-slate-600">≈ ฿3,450</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Mini Cards (Income / Expense / Net) -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
+          <div class="rounded-2xl bg-mint-50/70 border border-mint-100 p-3">
+            <p class="text-[11px] text-mint-700 font-medium">รายรับรวม</p>
+            <p id="sum-income-usd" class="font-num text-sm sm:text-base font-extrabold text-mint-700 mt-0.5">$0</p>
+            <p id="sum-income-thb" class="font-num text-[11px] text-mint-600/80">฿0</p>
+          </div>
+          <div class="rounded-2xl bg-coral-50/70 border border-coral-100 p-3">
+            <p class="text-[11px] text-coral-500 font-medium">รายจ่ายรวม</p>
+            <p id="sum-expense-usd" class="font-num text-sm sm:text-base font-extrabold text-coral-500 mt-0.5">$0</p>
+            <p id="sum-expense-thb" class="font-num text-[11px] text-coral-400">฿0</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-100 p-3">
+            <p class="text-[11px] text-amber-700 font-medium">จำนวนรายการ</p>
+            <p id="sum-count" class="font-num text-sm sm:text-base font-extrabold text-amber-700 mt-0.5">0 รายการ</p>
+            <p id="sum-unlocked" class="text-[11px] text-amber-600/80">ปลดล็อก 0/8 ด่าน</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (5 cols): Low-Friction Income/Expense Entry -->
+      <section class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6">
+        <form id="tx-form" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-800">บันทึกรายการใหม่</h2>
+            <span class="text-[11px] text-slate-400">จบใน 2-3 คลิก</span>
+          </div>
+
+          <!-- Type Toggle: Income vs Expense -->
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100/90">
+            <button
+              type="button"
+              id="btn-type-income"
+              class="py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>🪙</span> รายรับ (+ เติมกระปุก)
+            </button>
+            <button
+              type="button"
+              id="btn-type-expense"
+              class="py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>💸</span> รายจ่าย (- หักออก)
+            </button>
+          </div>
+
+          <!-- Amount Input + Currency Switcher -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="tx-amount" class="text-xs font-medium text-slate-500">จำนวนเงิน</label>
+              <div class="inline-flex rounded-xl bg-slate-100 p-0.5">
+                <button type="button" id="btn-curr-thb" class="px-2.5 py-1 rounded-lg text-xs font-num font-bold transition">
+                  THB ฿
+                </button>
+                <button type="button" id="btn-curr-usd" class="px-2.5 py-1 rounded-lg text-xs font-num font-bold transition">
+                  USD $
+                </button>
+              </div>
+            </div>
+
+            <div class="relative">
+              <span id="input-currency-symbol" class="absolute left-4 top-1/2 -translate-y-1/2 font-num text-xl font-extrabold text-slate-400">
+                ฿
+              </span>
+              <input
+                id="tx-amount"
+                type="number"
+                step="any"
+                min="0"
+                inputmode="decimal"
+                placeholder="0.00"
+                required
+                class="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 focus:border-mint-400 focus:ring-4 focus:ring-mint-100 outline-none font-num text-2xl font-extrabold text-slate-800 transition"
+              />
+            </div>
+
+            <!-- Live Conversion Preview -->
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="text-slate-400">แปลงค่าเงินอัตโนมัติ:</span>
+              <span id="live-convert-preview" class="font-num font-bold text-amber-600">≈ $0.00 USD</span>
+            </div>
+
+            <!-- Quick Amount Chips -->
+            <div id="quick-chips" class="flex flex-wrap gap-1.5 pt-0.5">
+              <!-- Populated dynamically by JS based on THB/USD -->
+            </div>
+          </div>
+
+          <!-- Quick Category Tags -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-slate-500">หมวดหมู่</label>
+            <div id="tag-pills" class="flex flex-wrap gap-1.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Optional Note & Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="tx-note" class="text-xs font-medium text-slate-500 block mb-1">โน้ตสั้น ๆ (ไม่บังคับ)</label>
+              <input
+                id="tx-note"
+                type="text"
+                maxlength="60"
+                placeholder="เช่น งานฟรีแลนซ์, กาแฟ..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-mint-400 outline-none text-sm text-slate-700"
+              />
+            </div>
+            <div>
+              <label for="tx-date" class="text-xs font-medium text-slate-500 block mb-1">วันที่</label>
+              <input
+                id="tx-date"
+                type="date"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-mint-400 outline-none text-sm font-num text-slate-700"
+              />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            id="btn-submit-tx"
+            type="submit"
+            class="w-full py-3.5 rounded-2xl font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-[0.98] bg-gradient-to-r from-mint-500 to-teal-500"
+          >
+            + หยอดใส่กระปุกเลย!
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- ==================== MILESTONE ROADMAP TRACK ==================== -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>🗺️</span> เส้นทางปลดล็อกด่าน (Milestone Road Map)
+          </h2>
+          <p class="text-xs text-slate-500">สะสมเหรียญปลดล็อกเหรียญตราทีละด่านจนถึง $100k</p>
+        </div>
+        <span id="milestone-badge-summary" class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1 rounded-full self-start sm:self-auto">
+          ปลดล็อกแล้ว 0 / 8 ด่าน
+        </span>
+      </div>
+
+      <div id="milestones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== HISTORY & DATA BACKUP ==================== -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">📜 ประวัติการหยอดกระปุก</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 self-start sm:self-auto">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium transition">ทั้งหมด</button>
+          <button type="button" data-filter="income" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium transition">รายรับ</button>
+          <button type="button" data-filter="expense" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium transition">รายจ่าย</button>
+        </div>
+      </div>
+
+      <!-- Transaction List -->
+      <div id="tx-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Data Backup Toolbar -->
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+        <p class="text-[11px] text-slate-400">
+          💾 ข้อมูลถูกบันทึกอัตโนมัติในเครื่องนี้ แนะนำให้ Export สำรองไว้เป็นระยะ
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            📊 Export CSV
+          </button>
+          <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            ⬇️ Export JSON
+          </button>
+          <label class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+            ⬆️ Import JSON
+            <input id="input-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-reset-data" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-coral-50 border border-coral-200 text-coral-500 hover:bg-coral-100 transition">
+            🗑️ ล้างข้อมูล
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== CUSTOM MODAL: CUSTOM EXCHANGE RATE ==================== -->
+  <div id="modal-rate" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">ตั้งค่าอัตราแลกเปลี่ยนเอง</h3>
+        <button type="button" id="close-modal-rate" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">
+        กำหนดเรต 1 USD เป็นกี่บาท (THB) ตามต้องการ หรือกดรีเซ็ตเพื่อกลับไปดึงเรตอัตโนมัติ
+      </p>
+      <div>
+        <label class="text-xs font-medium text-slate-600 block mb-1">1 USD = ? THB</label>
+        <input
+          id="input-custom-rate"
+          type="number"
+          step="0.01"
+          min="1"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-400 outline-none font-num text-lg font-bold text-slate-800"
+        />
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" id="btn-use-auto-rate" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+          ใช้เรตอัตโนมัติ
+        </button>
+        <button type="button" id="btn-save-custom-rate" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 transition">
+          บันทึกเรตนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL: CONFIRM RESET ==================== -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-2">
+        <div class="text-3xl">⚠️</div>
+        <h3 class="text-base font-bold text-slate-800">ยืนยันการล้างข้อมูลทั้งหมด?</h3>
+        <p class="text-xs text-slate-500">
+          รายการรายรับ-รายจ่ายทั้งหมดในกระปุกจะถูกลบออกและไม่สามารถกู้คืนได้ (แนะนำให้กด Export JSON สำรองไว้ก่อน)
+        </p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" id="btn-cancel-reset" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+          ยกเลิก
+        </button>
+        <button type="button" id="btn-confirm-reset" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-coral-500 text-white hover:bg-rose-600 transition">
+          ยืนยัน ล้างทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION (WITH UNDO) ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      // ==========================================
+      // 1. CONSTANTS & CONFIGURATION
+      // ==========================================
+      const GOAL_USD = 100000;
+      const STORAGE_KEY = 'roadmap_100k_app_v1';
+      const DEFAULT_RATE = 34.50;
+
+      const MILESTONES = [
+        { target: 100,    title: 'ก้าวแรก',         sub: 'First Coin',      icon: '🌱' },
+        { target: 1000,   title: 'พันแรกมาแล้ว',    sub: '1K Club',         icon: '✨' },
+        { target: 5000,   title: 'เครื่องติด',       sub: 'Momentum',        icon: '🚀' },
+        { target: 10000,  title: 'เลขห้าหลัก',      sub: '10K Milestone',   icon: '💎' },
+        { target: 25000,  title: 'หนึ่งในสี่',       sub: 'Quarter Way',     icon: '🎯' },
+        { target: 50000,  title: 'ครึ่งทางแล้ว',    sub: 'Halfway Boss',    icon: '🔥' },
+        { target: 75000,  title: 'โค้งสุดท้าย',      sub: 'Final Stretch',   icon: '👑' },
+        { target: 100000, title: 'พิชิตเป้าหมาย!',  sub: '$100K Legend',    icon: '🏆' },
+      ];
+
+      const QUICK_CHIPS = {
+        THB: [100, 500, 1000, 5000, 10000],
+        USD: [10, 50, 100, 500, 1000],
+      };
+
+      const TAGS = [
+        'เงินเดือน/งานพิเศษ',
+        'ขายของ/โปรเจกต์',
+        'เงินเก็บ',
+        'ค่าอาหาร/ทั่วไป',
+        'ช้อปปิ้ง',
+        'อื่น ๆ',
+      ];
+
+      // ==========================================
+      // 2. APPLICATION STATE
+      // ==========================================
+      let state = {
+        transactions: [],
+        rate: DEFAULT_RATE,
+        rateUpdatedAt: null,
+        rateSource: 'default', // 'live' | 'custom' | 'default'
+        calcMode: 'live',      // 'live' | 'locked'
+        soundEnabled: true,
+        highestMilestoneIdx: -1,
+      };
+
+      // UI Form State
+      let formType = 'income';       // 'income' | 'expense'
+      let formCurrency = 'THB';      // 'THB' | 'USD'
+      let formTag = TAGS[0];
+      let activeFilter = 'all';      // 'all' | 'income' | 'expense'
+      let lastDeletedTx = null;
+
+      // ==========================================
+      // 3. DOM REFERENCES
+      // ==========================================
+      const el = {
+        rateDisplay: document.getElementById('rate-display'),
+        rateMeta: document.getElementById('rate-meta'),
+        rateDot: document.getElementById('rate-dot'),
+        btnRefreshRate: document.getElementById('btn-refresh-rate'),
+        refreshIcon: document.getElementById('refresh-icon'),
+        btnCustomRate: document.getElementById('btn-custom-rate'),
+        btnSound: document.getElementById('btn-sound'),
+        soundIcon: document.getElementById('sound-icon'),
+
+        modeLive: document.getElementById('mode-live'),
+        modeLocked: document.getElementById('mode-locked'),
+
+        jarWrapper: document.getElementById('jar-wrapper'),
+        liquidGroup: document.getElementById('liquid-group'),
+        coinFxLayer: document.getElementById('coin-fx-layer'),
+
+        totalUsd: document.getElementById('total-usd'),
+        totalThb: document.getElementById('total-thb'),
+        progressPctBadge: document.getElementById('progress-pct-badge'),
+        remainingUsd: document.getElementById('remaining-usd'),
+        overallBar: document.getElementById('overall-bar'),
+
+        nextMsIcon: document.getElementById('next-ms-icon'),
+        nextMsTitle: document.getElementById('next-ms-title'),
+        nextMsPct: document.getElementById('next-ms-pct'),
+        nextMsBar: document.getElementById('next-ms-bar'),
+        nextMsSub: document.getElementById('next-ms-sub'),
+        nextMsThb: document.getElementById('next-ms-thb'),
+
+        sumIncomeUsd: document.getElementById('sum-income-usd'),
+        sumIncomeThb: document.getElementById('sum-income-thb'),
+        sumExpenseUsd: document.getElementById('sum-expense-usd'),
+        sumExpenseThb: document.getElementById('sum-expense-thb'),
+        sumCount: document.getElementById('sum-count'),
+        sumUnlocked: document.getElementById('sum-unlocked'),
+
+        txForm: document.getElementById('tx-form'),
+        btnTypeIncome: document.getElementById('btn-type-income'),
+        btnTypeExpense: document.getElementById('btn-type-expense'),
+        btnCurrThb: document.getElementById('btn-curr-thb'),
+        btnCurrUsd: document.getElementById('btn-curr-usd'),
+        inputCurrSymbol: document.getElementById('input-currency-symbol'),
+        txAmount: document.getElementById('tx-amount'),
+        liveConvertPreview: document.getElementById('live-convert-preview'),
+        quickChips: document.getElementById('quick-chips'),
+        tagPills: document.getElementById('tag-pills'),
+        txNote: document.getElementById('tx-note'),
+        txDate: document.getElementById('tx-date'),
+        btnSubmitTx: document.getElementById('btn-submit-tx'),
+
+        milestonesGrid: document.getElementById('milestones-grid'),
+        milestoneBadgeSummary: document.getElementById('milestone-badge-summary'),
+
+        txList: document.getElementById('tx-list'),
+        filterBtns: document.querySelectorAll('.filter-btn'),
+
+        btnExportCsv: document.getElementById('btn-export-csv'),
+        btnExportJson: document.getElementById('btn-export-json'),
+        inputImportJson: document.getElementById('input-import-json'),
+        btnResetData: document.getElementById('btn-reset-data'),
+
+        modalRate: document.getElementById('modal-rate'),
+        closeModalRate: document.getElementById('close-modal-rate'),
+        inputCustomRate: document.getElementById('input-custom-rate'),
+        btnUseAutoRate: document.getElementById('btn-use-auto-rate'),
+        btnSaveCustomRate: document.getElementById('btn-save-custom-rate'),
+
+        modalReset: document.getElementById('modal-reset'),
+        btnCancelReset: document.getElementById('btn-cancel-reset'),
+        btnConfirmReset: document.getElementById('btn-confirm-reset'),
+
+        toastContainer: document.getElementById('toast-container'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+      };
+
+      // ==========================================
+      // 4. STORAGE HELPERS
+      // ==========================================
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = { ...state, ...parsed };
+            if (!Array.isArray(state.transactions)) state.transactions = [];
+            if (!state.rate || isNaN(state.rate)) state.rate = DEFAULT_RATE;
+          }
+        } catch (err) {
+          console.warn('Could not load saved state:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Could not save state:', err);
+        }
+      }
+
+      // ==========================================
+      // 5. WEB AUDIO API (SOFT COIN CLINK & POP)
+      // ==========================================
+      let audioCtx = null;
+
+      function playSound(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+
+          if (type === 'coin') {
+            // Pleasant two-tone coin clink
+            const osc1 = audioCtx.createOscillator();
+            const gain1 = audioCtx.createGain();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(1318.5, now); // E6
+            osc1.frequency.setValueAtTime(1760, now + 0.08); // A6
+            gain1.gain.setValueAtTime(0.12, now);
+            gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc1.connect(gain1);
+            gain1.connect(audioCtx.destination);
+            osc1.start(now);
+            osc1.stop(now + 0.36);
+          } else if (type === 'expense') {
+            // Gentle soft pop down
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.16);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          } else if (type === 'milestone') {
+            // Celebratory arpeggio
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.09);
+              gain.gain.setValueAtTime(0.12, now + i * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.09);
+              osc.stop(now + i * 0.09 + 0.36);
+            });
+          }
+        } catch (err) {
+          // Ignore audio errors silently
+        }
+      }
+
+      // ==========================================
+      // 6. EXCHANGE RATE ENGINE (USD <-> THB)
+      // ==========================================
+      async function fetchExchangeRate(manualTrigger = false) {
+        if (state.rateSource === 'custom' && !manualTrigger) {
+          renderRateBadge();
+          return;
+        }
+
+        el.refreshIcon.classList.add('animate-spin');
+        el.rateMeta.textContent = 'กำลังดึงเรตล่าสุด...';
+
+        let fetchedRate = null;
+
+        // Primary: ExchangeRate-API (Open)
+        try {
+          const res = await fetch('https://open.er-api.com/v6/latest/USD');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.rates && typeof data.rates.THB === 'number') {
+              fetchedRate = data.rates.THB;
+            }
+          }
+        } catch (_) {}
+
+        // Fallback: Frankfurter API
+        if (!fetchedRate) {
+          try {
+            const res = await fetch('https://api.frankfurter.app/latest?from=USD&to=THB');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.rates && typeof data.rates.THB === 'number') {
+                fetchedRate = data.rates.THB;
+              }
+            }
+          } catch (_) {}
+        }
+
+        el.refreshIcon.classList.remove('animate-spin');
+
+        if (fetchedRate) {
+          state.rate = Number(fetchedRate.toFixed(4));
+          state.rateUpdatedAt = new Date().toISOString();
+          state.rateSource = 'live';
+          saveState();
+          if (manualTrigger) showToast(`อัปเดตเรตล่าสุดแล้ว: 1 USD = ${state.rate.toFixed(2)} THB`);
+        } else {
+          if (manualTrigger) showToast('เชื่อมต่อไม่ได้ ใช้เรตล่าสุดที่บันทึกไว้แทน', 'warn');
+        }
+
+        renderAll();
+      }
+
+      function renderRateBadge() {
+        el.rateDisplay.textContent = `1 USD = ${state.rate.toFixed(2)} THB`;
+        if (state.rateSource === 'custom') {
+          el.rateDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          el.rateMeta.textContent = 'เรตที่ตั้งค่าเอง';
+        } else if (state.rateUpdatedAt) {
+          el.rateDot.className = 'w-2 h-2 rounded-full bg-mint-500';
+          const d = new Date(state.rateUpdatedAt);
+          const timeStr = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+          el.rateMeta.textContent = `อัปเดตเมื่อ ${timeStr}`;
+        } else {
+          el.rateDot.className = 'w-2 h-2 rounded-full bg-slate-300';
+          el.rateMeta.textContent = 'เรตออฟไลน์เริ่มต้น';
+        }
+      }
+
+      // ==========================================
+      // 7. CALCULATIONS (LIVE VS LOCKED RATE)
+      // ==========================================
+      function getTxUsdValue(tx) {
+        if (state.calcMode === 'locked') {
+          return tx.lockedUsd;
+        }
+        // Live mode: convert THB using current live rate; USD stays USD
+        if (tx.currency === 'USD') return tx.amount;
+        return tx.amount / state.rate;
+      }
+
+      function getTxThbValue(tx) {
+        if (tx.currency === 'THB') return tx.amount;
+        return tx.amount * state.rate;
+      }
+
+      function computeTotals() {
+        let incomeUsd = 0;
+        let incomeThb = 0;
+        let expenseUsd = 0;
+        let expenseThb = 0;
+
+        state.transactions.forEach((tx) => {
+          const usd = getTxUsdValue(tx);
+          const thb = getTxThbValue(tx);
+          if (tx.type === 'income') {
+            incomeUsd += usd;
+            incomeThb += thb;
+          } else {
+            expenseUsd += usd;
+            expenseThb += thb;
+          }
+        });
+
+        const netUsd = Math.max(0, incomeUsd - expenseUsd);
+        const netThb = Math.max(0, incomeThb - expenseThb);
+
+        return {
+          incomeUsd,
+          incomeThb,
+          expenseUsd,
+          expenseThb,
+          netUsd,
+          netThb,
+          rawNetUsd: incomeUsd - expenseUsd,
+        };
+      }
+
+      // ==========================================
+      // 8. FORMATTING HELPERS
+      // ==========================================
+      function fmtUsd(val, decimals = 2) {
+        return '$' + Number(val || 0).toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      }
+
+      function fmtThb(val, decimals = 0) {
+        return '฿' + Number(val || 0).toLocaleString('th-TH', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      }
+
+      function formatThaiDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+      }
+
+      // ==========================================
+      // 9. VISUAL ANIMATIONS (JAR, COIN DROP, CONFETTI)
+      // ==========================================
+      function triggerJarFx(type) {
+        // Gentle jar bounce
+        el.jarWrapper.classList.remove('jar-bounce');
+        void el.jarWrapper.offsetWidth;
+        el.jarWrapper.classList.add('jar-bounce');
+
+        const node = document.createElement('div');
+        if (type === 'income') {
+          node.className = 'coin-dropping text-2xl drop-shadow';
+          node.textContent = '🪙';
+        } else {
+          node.className = 'expense-popping text-xl mt-20';
+          node.textContent = '🫧';
+        }
+        el.coinFxLayer.appendChild(node);
+        setTimeout(() => node.remove(), 900);
+      }
+
+      // Lightweight Canvas Confetti
+      function launchConfetti() {
+        const canvas = el.confettiCanvas;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ['#34D399', '#FBBF24', '#FB7185', '#60A5FA', '#A78BFA'];
+        const particles = Array.from({ length: 85 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 1.2) * 12 - 2,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1,
+        }));
+
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          particles.forEach((p) => {
+            if (p.life <= 0) return;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28; // gravity
+            p.rot += p.vRot;
+            p.life -= 0.014;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+
+          if (alive) {
+            requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // ==========================================
+      // 10. TOAST NOTIFICATIONS
+      // ==========================================
+      function showToast(message, type = 'info', undoCallback = null) {
+        const toast = document.createElement('div');
+        const bg =
+          type === 'milestone'
+            ? 'bg-gradient-to-r from-amber-500 to-honey-500 text-white'
+            : type === 'warn'
+            ? 'bg-slate-800 text-amber-200'
+            : 'bg-slate-800/95 text-white';
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-3 transition-all duration-300 ${bg}`;
+        toast.innerHTML = `<span>${message}</span>`;
+
+        if (undoCallback) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition';
+          btn.textContent = 'เลิกทำ';
+          btn.addEventListener('click', () => {
+            undoCallback();
+            toast.remove();
+          });
+          toast.appendChild(btn);
+        }
+
+        el.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, undoCallback ? 4500 : 2800);
+      }
+
+      // ==========================================
+      // 11. RENDERING UI
+      // ==========================================
+      function renderAll(checkNewMilestone = false) {
+        renderRateBadge();
+        renderCalcModeToggle();
+        renderSoundButton();
+
+        const totals = computeTotals();
+        const pct = Math.min(100, (totals.netUsd / GOAL_USD) * 100);
+
+        // Update Main Balance
+        el.totalUsd.textContent = fmtUsd(totals.netUsd, 2);
+        el.totalThb.textContent = `≈ ${fmtThb(totals.netThb, 0)}`;
+        el.progressPctBadge.textContent = `${pct.toFixed(2)}%`;
+
+        const remain = Math.max(0, GOAL_USD - totals.netUsd);
+        el.remainingUsd.textContent = remain > 0 ? `เหลืออีก ${fmtUsd(remain, 0)}` : 'พิชิตเป้าหมายแล้ว! 🎉';
+        el.overallBar.style.width = `${pct}%`;
+
+        // Update Translucent Jar Liquid Level
+        // Y=252 is empty (0%), Y=76 is full (100%). Give tiny visible ripple if > 0
+        const visualPct = totals.netUsd > 0 ? Math.max(3.5, pct) : 0;
+        const yPos = 252 - (visualPct / 100) * (252 - 76);
+        el.liquidGroup.setAttribute('transform', `translate(0, ${yPos.toFixed(1)})`);
+
+        // Update Summary Cards
+        el.sumIncomeUsd.textContent = fmtUsd(totals.incomeUsd, 0);
+        el.sumIncomeThb.textContent = fmtThb(totals.incomeThb, 0);
+        el.sumExpenseUsd.textContent = fmtUsd(totals.expenseUsd, 0);
+        el.sumExpenseThb.textContent = fmtThb(totals.expenseThb, 0);
+        el.sumCount.textContent = `${state.transactions.length} รายการ`;
+
+        // Milestones Logic
+        let unlockedCount = 0;
+        let currentHighestIdx = -1;
+        MILESTONES.forEach((ms, idx) => {
+          if (totals.netUsd >= ms.target) {
+            unlockedCount++;
+            currentHighestIdx = idx;
+          }
+        });
+
+        el.sumUnlocked.textContent = `ปลดล็อก ${unlockedCount}/${MILESTONES.length} ด่าน`;
+        el.milestoneBadgeSummary.textContent = `ปลดล็อกแล้ว ${unlockedCount} / ${MILESTONES.length} ด่าน`;
+
+        // Check for newly unlocked milestone celebration
+        if (checkNewMilestone && currentHighestIdx > state.highestMilestoneIdx) {
+          const unlocked = MILESTONES[currentHighestIdx];
+          state.highestMilestoneIdx = currentHighestIdx;
+          saveState();
+          playSound('milestone');
+          launchConfetti();
+          showToast(`🎉 ปลดล็อกด่านใหม่! ${unlocked.icon} ${unlocked.title} (${fmtUsd(unlocked.target, 0)})`, 'milestone');
+        } else if (currentHighestIdx < state.highestMilestoneIdx) {
+          state.highestMilestoneIdx = currentHighestIdx;
+          saveState();
+        }
+
+        // Next Milestone Mini Progress Bar (Solves the Scale Problem)
+        const nextIdx = Math.min(MILESTONES.length - 1, currentHighestIdx + 1);
+        const nextMs = MILESTONES[nextIdx];
+        const prevTarget = nextIdx === 0 ? 0 : MILESTONES[nextIdx - 1].target;
+
+        if (totals.netUsd >= GOAL_USD) {
+          el.nextMsIcon.textContent = '🏆';
+          el.nextMsTitle.textContent = 'พิชิต $100,000 สำเร็จแล้ว!';
+          el.nextMsPct.textContent = '100%';
+          el.nextMsBar.style.width = '100%';
+          el.nextMsSub.firstElementChild.textContent = 'คุณคือตำนาน $100K Legend!';
+          el.nextMsThb.textContent = '🎉';
+        } else {
+          const stageSpan = nextMs.target - prevTarget;
+          const stageProgress = Math.max(0, totals.netUsd - prevTarget);
+          const stagePct = Math.min(100, (stageProgress / stageSpan) * 100);
+          const needUsd = Math.max(0, nextMs.target - totals.netUsd);
+          const needThb = needUsd * state.rate;
+
+          el.nextMsIcon.textContent = nextMs.icon;
+          el.nextMsTitle.textContent = `${nextMs.title} (${fmtUsd(nextMs.target, 0)})`;
+          el.nextMsPct.textContent = `${stagePct.toFixed(1)}%`;
+          el.nextMsBar.style.width = `${stagePct}%`;
+          el.nextMsSub.firstElementChild.textContent = `เก็บเพิ่มอีก ${fmtUsd(needUsd, 0)} เพื่อปลดล็อก`;
+          el.nextMsThb.textContent = `≈ ${fmtThb(needThb, 0)}`;
+        }
+
+        renderMilestonesGrid(totals.netUsd);
+        renderTransactionList();
+        updateLiveConvertPreview();
+      }
+
+      function renderCalcModeToggle() {
+        const activeCls = 'bg-white text-slate-800 shadow-sm font-semibold';
+        const inactiveCls = 'text-slate-500 hover:text-slate-700';
+
+        el.modeLive.className = `px-3 py-1.5 rounded-xl text-xs transition-all ${state.calcMode === 'live' ? activeCls : inactiveCls}`;
+        el.modeLocked.className = `px-3 py-1.5 rounded-xl text-xs transition-all ${state.calcMode === 'locked' ? activeCls : inactiveCls}`;
+      }
+
+      function renderSoundButton() {
+        el.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        el.btnSound.classList.toggle('opacity-60', !state.soundEnabled);
+      }
+
+      function renderMilestonesGrid(netUsd) {
+        el.milestonesGrid.innerHTML = MILESTONES.map((ms) => {
+          const unlocked = netUsd >= ms.target;
+          return `
+            <div class="rounded-2xl p-3.5 border transition-all ${
+              unlocked
+                ? 'bg-gradient-to-br from-amber-50 to-mint-50 border-amber-200/80 shadow-sm'
+                : 'bg-white/55 border-slate-100 opacity-75'
+            }">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-2xl ${unlocked ? '' : 'grayscale opacity-50'}">${ms.icon}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  unlocked ? 'bg-mint-100 text-mint-700' : 'bg-slate-100 text-slate-400'
+                }">
+                  ${unlocked ? 'ปลดล็อกแล้ว' : 'ล็อกอยู่'}
+                </span>
+              </div>
+              <p class="font-num text-sm font-black ${unlocked ? 'text-slate-800' : 'text-slate-500'}">
+                ${fmtUsd(ms.target, 0)}
+              </p>
+              <p class="text-xs font-semibold text-slate-700 truncate">${ms.title}</p>
+              <p class="text-[10px] text-slate-400">${ms.sub}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFormControls() {
+        // Income vs Expense Toggle
+        if (formType === 'income') {
+          el.btnTypeIncome.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-mint-600 shadow-sm';
+          el.btnTypeExpense.className = 'py-2.5 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-700';
+          el.btnSubmitTx.className = 'w-full py-3.5 rounded-2xl font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-[0.98] bg-gradient-to-r from-mint-500 to-teal-500';
+          el.btnSubmitTx.textContent = '+ หยอดใส่กระปุกเลย!';
+        } else {
+          el.btnTypeExpense.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-coral-500 shadow-sm';
+          el.btnTypeIncome.className = 'py-2.5 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-700';
+          el.btnSubmitTx.className = 'w-full py-3.5 rounded-2xl font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-[0.98] bg-gradient-to-r from-coral-400 to-rose-500';
+          el.btnSubmitTx.textContent = '- บันทึกรายจ่าย';
+        }
+
+        // Currency Switcher
+        if (formCurrency === 'THB') {
+          el.btnCurrThb.className = 'px-2.5 py-1 rounded-lg text-xs font-num font-bold bg-white text-slate-800 shadow-xs transition';
+          el.btnCurrUsd.className = 'px-2.5 py-1 rounded-lg text-xs font-num font-bold text-slate-500 hover:text-slate-700 transition';
+          el.inputCurrSymbol.textContent = '฿';
+        } else {
+          el.btnCurrUsd.className = 'px-2.5 py-1 rounded-lg text-xs font-num font-bold bg-white text-slate-800 shadow-xs transition';
+          el.btnCurrThb.className = 'px-2.5 py-1 rounded-lg text-xs font-num font-bold text-slate-500 hover:text-slate-700 transition';
+          el.inputCurrSymbol.textContent = '$';
+        }
+
+        // Quick Chips
+        const chips = QUICK_CHIPS[formCurrency];
+        const sym = formCurrency === 'THB' ? '฿' : '$';
+        el.quickChips.innerHTML = chips
+          .map(
+            (amt) => `
+            <button
+              type="button"
+              data-chip="${amt}"
+              class="px-2.5 py-1 rounded-xl text-xs font-num font-bold bg-amber-50/80 hover:bg-amber-100 text-amber-700 border border-amber-200/60 transition active:scale-95"
+            >
+              +${sym}${amt.toLocaleString()}
+            </button>
+          `
+          )
+          .join('');
+
+        // Tag Pills
+        el.tagPills.innerHTML = TAGS.map((tag) => {
+          const active = tag === formTag;
+          return `
+            <button
+              type="button"
+              data-tag="${tag}"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium transition active:scale-95 ${
+                active
+                  ? 'bg-slate-800 text-white shadow-xs'
+                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+              }"
+            >
+              ${tag}
+            </button>
+          `;
+        }).join('');
+
+        updateLiveConvertPreview();
+      }
+
+      function updateLiveConvertPreview() {
+        const val = parseFloat(el.txAmount.value) || 0;
+        if (formCurrency === 'THB') {
+          const usd = val / state.rate;
+          el.liveConvertPreview.textContent = `≈ ${fmtUsd(usd, 2)} USD`;
+        } else {
+          const thb = val * state.rate;
+          el.liveConvertPreview.textContent = `≈ ${fmtThb(thb, 0)} THB`;
+        }
+      }
+
+      function renderTransactionList() {
+        // Update filter button styles
+        el.filterBtns.forEach((btn) => {
+          const isActive = btn.dataset.filter === activeFilter;
+          btn.className = `filter-btn px-3 py-1.5 rounded-xl text-xs font-medium transition ${
+            isActive ? 'bg-white text-slate-800 shadow-xs font-semibold' : 'text-slate-500 hover:text-slate-700'
+          }`;
+        });
+
+        const filtered = state.transactions.filter((tx) => {
+          if (activeFilter === 'all') return true;
+          return tx.type === activeFilter;
+        });
+
+        if (filtered.length === 0) {
+          el.txList.innerHTML = `
+            <div class="text-center py-10 px-4 rounded-2xl bg-slate-50/70 border border-dashed border-slate-200">
+              <div class="text-3xl mb-2">🫙</div>
+              <p class="text-sm font-medium text-slate-600">ยังไม่มีรายการในหมวดนี้</p>
+              <p class="text-xs text-slate-400 mt-0.5">ลองหยอดเหรียญแรกใส่กระปุกได้เลย!</p>
+            </div>
+          `;
+          return;
+        }
+
+        el.txList.innerHTML = filtered
+          .map((tx) => {
+            const isInc = tx.type === 'income';
+            const origText = tx.currency === 'THB' ? fmtThb(tx.amount, 0) : fmtUsd(tx.amount, 2);
+            const convUsd = getTxUsdValue(tx);
+            const convThb = getTxThbValue(tx);
+            const subConv = tx.currency === 'THB' ? `≈ ${fmtUsd(convUsd, 2)}` : `≈ ${fmtThb(convThb, 0)}`;
+
+            return `
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/85 border border-slate-100 hover:border-slate-200 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${
+                    isInc ? 'bg-mint-50 text-mint-600' : 'bg-coral-50 text-coral-500'
+                  }">
+                    ${isInc ? '🪙' : '💸'}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-semibold text-slate-700">${tx.tag}</span>
+                      <span class="text-[10px] text-slate-400">• ${formatThaiDate(tx.date)}</span>
+                    </div>
+                    ${tx.note ? `<p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(tx.note)}</p>` : ''}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="text-right">
+                    <p class="font-num text-sm font-extrabold ${isInc ? 'text-mint-600' : 'text-coral-500'}">
+                      ${isInc ? '+' : '-'}${origText}
+                    </p>
+                    <p class="font-num text-[11px] text-slate-400">${subConv}</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-delete-id="${tx.id}"
+                    title="ลบรายการ"
+                    class="p-1.5 rounded-xl text-slate-300 hover:text-coral-500 hover:bg-coral-50 transition"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ==========================================
+      // 12. EVENT LISTENERS
+      // ==========================================
+      // Form Type & Currency Toggles
+      el.btnTypeIncome.addEventListener('click', () => {
+        formType = 'income';
+        renderFormControls();
+      });
+      el.btnTypeExpense.addEventListener('click', () => {
+        formType = 'expense';
+        renderFormControls();
+      });
+      el.btnCurrThb.addEventListener('click', () => {
+        formCurrency = 'THB';
+        renderFormControls();
+      });
+      el.btnCurrUsd.addEventListener('click', () => {
+        formCurrency = 'USD';
+        renderFormControls();
+      });
+
+      el.txAmount.addEventListener('input', updateLiveConvertPreview);
+
+      // Quick Chips Delegation
+      el.quickChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-chip]');
+        if (!btn) return;
+        const addVal = Number(btn.dataset.chip);
+        const current = parseFloat(el.txAmount.value) || 0;
+        el.txAmount.value = current + addVal;
+        updateLiveConvertPreview();
+      });
+
+      // Tag Pills Delegation
+      el.tagPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tag]');
+        if (!btn) return;
+        formTag = btn.dataset.tag;
+        renderFormControls();
+      });
+
+      // Submit Transaction
+      el.txForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseFloat(el.txAmount.value);
+        if (!amount || amount <= 0) {
+          showToast('กรุณากรอกจำนวนเงินที่มากกว่า 0', 'warn');
+          return;
+        }
+
+        const lockedUsd = formCurrency === 'USD' ? amount : amount / state.rate;
+        const newTx = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          type: formType,
+          amount: amount,
+          currency: formCurrency,
+          rateAtTime: state.rate,
+          lockedUsd: lockedUsd,
+          tag: formTag,
+          note: el.txNote.value.trim(),
+          date: el.txDate.value || new Date().toISOString().slice(0, 10),
+        };
+
+        state.transactions.unshift(newTx);
+        saveState();
+
+        // Reset input fields
+        el.txAmount.value = '';
+        el.txNote.value = '';
+
+        // Play visual + audio feedback
+        triggerJarFx(formType);
+        playSound(formType === 'income' ? 'coin' : 'expense');
+
+        renderAll(true);
+      });
+
+      // Delete Transaction (with Undo Toast)
+      el.txList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-id]');
+        if (!btn) return;
+        const id = btn.dataset.deleteId;
+        const idx = state.transactions.findIndex((t) => t.id === id);
+        if (idx === -1) return;
+
+        lastDeletedTx = { tx: state.transactions[idx], idx };
+        state.transactions.splice(idx, 1);
+        saveState();
+        renderAll(false);
+
+        showToast('ลบรายการแล้ว', 'info', () => {
+          if (!lastDeletedTx) return;
+          state.transactions.splice(lastDeletedTx.idx, 0, lastDeletedTx.tx);
+          lastDeletedTx = null;
+          saveState();
+          renderAll(false);
+        });
+      });
+
+      // Filter Tabs
+      el.filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderTransactionList();
+        });
+      });
+
+      // Calculation Mode Toggle
+      el.modeLive.addEventListener('click', () => {
+        state.calcMode = 'live';
+        saveState();
+        renderAll(false);
+      });
+      el.modeLocked.addEventListener('click', () => {
+        state.calcMode = 'locked';
+        saveState();
+        renderAll(false);
+      });
+
+      // Sound Toggle
+      el.btnSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderSoundButton();
+        if (state.soundEnabled) playSound('coin');
+      });
+
+      // Refresh Exchange Rate
+      el.btnRefreshRate.addEventListener('click', () => {
+        state.rateSource = 'live';
+        fetchExchangeRate(true);
+      });
+
+      // Custom Rate Modal
+      el.btnCustomRate.addEventListener('click', () => {
+        el.inputCustomRate.value = state.rate.toFixed(2);
+        el.modalRate.classList.remove('hidden');
+        el.modalRate.classList.add('flex');
+      });
+      el.closeModalRate.addEventListener('click', () => {
+        el.modalRate.classList.add('hidden');
+        el.modalRate.classList.remove('flex');
+      });
+      el.btnSaveCustomRate.addEventListener('click', () => {
+        const val = parseFloat(el.inputCustomRate.value);
+        if (!val || val <= 0) {
+          showToast('กรุณากรอกเรตที่ถูกต้อง', 'warn');
+          return;
+        }
+        state.rate = Number(val.toFixed(4));
+        state.rateSource = 'custom';
+        saveState();
+        el.modalRate.classList.add('hidden');
+        el.modalRate.classList.remove('flex');
+        renderAll(false);
+        showToast(`ตั้งค่าเรตเองเป็น 1 USD = ${state.rate.toFixed(2)} THB`);
+      });
+      el.btnUseAutoRate.addEventListener('click', () => {
+        state.rateSource = 'live';
+        el.modalRate.classList.add('hidden');
+        el.modalRate.classList.remove('flex');
+        fetchExchangeRate(true);
+      });
+
+      // Export JSON
+      el.btnExportJson.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `roadmap-100k-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์สำรอง JSON เรียบร้อย');
+      });
+
+      // Import JSON
+      el.inputImportJson.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed.transactions)) throw new Error('Invalid format');
+            state = { ...state, ...parsed };
+            saveState();
+            renderAll(false);
+            showToast(`นำเข้าข้อมูลสำเร็จ (${state.transactions.length} รายการ)`);
+          } catch (err) {
+            showToast('ไฟล์ JSON ไม่ถูกต้อง ไม่สามารถนำเข้าได้', 'warn');
+          }
+          el.inputImportJson.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Export CSV (UTF-8 BOM for clean Thai in Excel / Google Sheets)
+      el.btnExportCsv.addEventListener('click', () => {
+        const headers = ['Date', 'Type', 'Amount', 'Currency', 'RateAtTime', 'LockedUSD', 'Tag', 'Note'];
+        const rows = state.transactions.map((tx) => [
+          tx.date,
+          tx.type,
+          tx.amount,
+          tx.currency,
+          tx.rateAtTime,
+          tx.lockedUsd.toFixed(4),
+          `"${(tx.tag || '').replace(/"/g, '""')}"`,
+          `"${(tx.note || '').replace(/"/g, '""')}"`,
+        ]);
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `roadmap-100k-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย');
+      });
+
+      // Protected Reset Data Modal
+      el.btnResetData.addEventListener('click', () => {
+        el.modalReset.classList.remove('hidden');
+        el.modalReset.classList.add('flex');
+      });
+      el.btnCancelReset.addEventListener('click', () => {
+        el.modalReset.classList.add('hidden');
+        el.modalReset.classList.remove('flex');
+      });
+      el.btnConfirmReset.addEventListener('click', () => {
+        state.transactions = [];
+        state.highestMilestoneIdx = -1;
+        saveState();
+        el.modalReset.classList.add('hidden');
+        el.modalReset.classList.remove('flex');
+        renderAll(false);
+        showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+      });
+
+      // ==========================================
+      // 13. INITIALIZATION
+      // ==========================================
+      function init() {
+        loadState();
+        el.txDate.value = new Date().toISOString().slice(0, 10);
+        renderFormControls();
+        renderAll(false);
+        fetchExchangeRate(false);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
